@@ -14,9 +14,9 @@ Use an opaque account ID from verified session state. Account switching and pair
 | --- | --- | --- |
 | Account / external identity / session | Unique provider + subject; hashed session token | Profile, locale, IANA timezone, consent |
 | Contact | Account + immutable contact ID | Nickname, birth date, optional relation |
-| Content pack / scene / locale variant | Immutable pack version + scene + variant + locale | Editorial revisions; pinned rendering |
+| Generator configuration / render job | Versioned rules and prompt; unique plan + kind + locale | Leased jobs; persist validated body privately before ad |
 | Daily plan | Unique account + scope + subject + local day | One semantic selection, shared across pair kinds |
-| Reading | Unique plan + kind | Pins text variants; owner from plan |
+| Reading | Unique plan + kind | References immutable generated renders; owner from plan |
 | Ad attempt / reward receipt | Opaque attempt nonce; unique provider + transaction | Grant one scope once |
 | Entitlement | Unique reading ID | Authorization across linked channels |
 | Reminder preference / activity aggregate / dispatch | Unique account + local day for dispatch | Scheduling, deduplication and preference control |

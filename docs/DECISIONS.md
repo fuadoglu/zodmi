@@ -50,3 +50,7 @@ Push targets are APNs for iOS, FCM for Android, standards-based Web Push for sup
 - AdMob callback verification · https://developers.google.com/admob/android/ssv
 - GPT web rewarded events and supported-page restrictions · https://developers.google.com/publisher-tag/samples/display-rewarded-ad
 - Telegram Mini App validation · https://core.telegram.org/bots/webapps#validating-data-received-via-the-mini-app
+
+## Reading generation
+
+Use the compositional planner and on-demand writer specified in [CONTENT.md](CONTENT.md). Serve teasers locally from pinned meaning and locale grammar. Prepare and validate the private body on unlock intent before starting an ad. Vendor selection depends on pilot quality, latency and measured unit cost.

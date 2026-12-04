@@ -1,37 +1,29 @@
-# Reading selection, language and editorial production
+# Daily reading generator
 
-## Generation sequence
+## Build the meaning on demand
 
-1. Resolve the account's local day on the server and look up its plan. Personal uses account/day; paired uses account/contact/day. Reading kind selects the paired perspective and its separate entitlement.
-2. Derive conventional Western date-based sign and element, Chinese lunar year animal and stem element from valid civil dates. Use one versioned table for every channel, including pre-New-Year January/February births. Verify boundary dates against an authoritative calendar before publishing a table. The demo documents its fixed Western cusp convention.
-3. Filter by mode, relationship applicability and availability of reviewed language variants. Explicit custom relationships use neutral copy unless the user chose a known class. Gender is optional and never a proxy for interests.
-4. Score recent scenes down. Prioritize semantic novelty, not just changed words. Suggested starting cooldowns are 30 readings for a scene, 7 for a motif, 5 for an opening. Degrade gracefully when the catalog is small. Signs and elements have a modest editorial influence; both participants contribute. Use a stable seeded tie-breaker.
-5. Pin pack, scene, relationship variant, opening and body identifiers before returning the teaser. Selecting either paired kind first produces the same paired plan. On language changes render the same meaning in the requested locale. Edits to the catalog affect new plans only.
-6. Use short, warm, concrete observations, no unsolicited instructions or fictitious certainty. The notification, teaser, text body and share image must agree. No numerical relationship probabilities. Names should be optional vocatives that respect the language's rules.
-7. Author and optionally generate drafts offline in batches. Human editorial review gates publication. Reject missing paired perspectives, excessive lexical or semantic similarity, unsatisfied teasers, broken glyphs, names or identifiers in export payloads. Use meaningful relationship variants; changing an icon alone is insufficient.
+A rule-based planner composes a fresh language-neutral brief. A language model writes original prose from it. The input inventory contains typed concepts, compatibility rules and locale style guides. Complete prewritten scenes are unnecessary. Reviewed examples are evaluation fixtures.
 
-## Locale and scale
+Resolve server local day and private account or account/contact scope. Derive conventional Western sign and element and Chinese lunar year animal and stem element using versioned civil-date tables. Freeze derived symbols and the selected relation class. Unknown/custom relations use neutral language. Do not infer traits from gender or a name.
 
-Target at least 30 fully supported release locales. AZ/TR/EN are the first vertical slice, not a 30-language release. The proposed roster is recorded in config/locales.json and may be adjusted by the owner before commissioning. Use canonical BCP 47 codes, native-language labels, Intl for dates and local time, RTL-aware layout and bundled glyph coverage. Do not count translated navigation with untranslated readings as a supported language. If a pinned reading lacks a requested translation, disclose and offer an available language without changing plan or charging again.
+Use a server-keyed seed over scope, day and planner version to sample candidate tuples: context, initiating gesture, response, emotional turn and narrative focus. Each concept declares allowed relation classes, participant roles and compatible gestures/responses. Reject contradictions and adult intimacy in family/child or unknown contexts before ranking. Bias compatible motifs lightly by both participants' birth symbols. Rank primarily by distance from the subject's last 30 plan signatures, with recent motif and opening penalties and a seeded tie break. Compare role-normalized actions and emotional turns as well as exact tuples. On exhaustion expand permitted neutral contexts, relax oldest novelty penalties first, and record collisions. Never relax relationship constraints.
 
-Each pack has a coverage manifest and review state per locale and reading kind. Editorial review should include a native reader and a 30-day per-person simulation. Initial planning target: 90 distinct personal scenes and 90 paired themes, with both paired perspectives and varied realizations. Treat this as a sizing assumption subject to measured repetition and editorial capacity. Benchmark daily results across varied accounts and pair types rather than promising global uniqueness.
+Persist the winning brief once under the unique daily scope key. Include both pair angles: an interaction that might happen, and how the two responses might fit. Opening order does not change the brief. A small reviewed locale grammar renders a short teaser from the focal action, with inflection and register handled per language. Keep the exact teaser as a promise for the writer. A due notification can establish the same plan without a model call.
+
+## Write and deliver
+
+On explicit unlock intent, enqueue one private render job per plan/kind/locale. Use a unique key, bounded retries, a renewable lease and conditional writes to discard stale completions. Send only the abstract brief, perspective, teaser, locale guide and recent opening patterns to the writer. Exclude names, raw dates, private IDs, device activity and contact free text. Request structured output with a short complete body and compact share excerpt. Apply any optional locale-aware vocative locally in the private UI; export never includes names.
+
+Check schema, language, text length and share fit, repetition against recent normalized prose, relation-specific tone, teaser payoff and agreement with the pinned brief. Compare pair angles for overlap. Reject advice, certainty, invented personal history and fabricated odds. Use deterministic checks for objective constraints and sampled native-reader evaluation for meaning and warmth. Allow one bounded rewrite for a failed quality check. Persist the first accepted output before offering the rewarded ad. When rendering is delayed show a retryable preparation state; no ad until content is ready. Only a verified reward releases the body and share text. Expired preparation or ad abandonment creates no entitlement. A verified late callback still restores the original right.
+
+Reuse stored text on all linked channels. Generate another locale only on demand from the pinned brief and accepted source meaning, preserving perspective and entitlements. Keep old renders immutable through prompt or model upgrades. During provider failure serve existing renders; new renders can retry with backoff. Cap new jobs per account and enforce a project token/spend ceiling before provider calls. Track abandoned prepared renders as a cost. No midnight account-wide generation.
+
+## Evaluation and release
+
+Version planner rules, locale guides, renderer prompts and model configuration. Activate each release locale after native review of generated samples across kinds and relations. Start with AZ/TR/EN, then cover at least 30 locales including RTL and script-specific fonts. Test across 30 simulated days per subject and multiple accounts. Measure duplicate meanings and openings, paired contradictions, teaser payoff, cultural/register errors, prepare latency, retries and cost per 1,000 verified unlocks including abandoned renders. Review failures and compare providers on the same blinded samples before choosing a production model. Roll back the active generator configuration for new plans without changing old readings.
 
 ## Deterministic fixtures
 
+
 Use fixed time and timezone in tests. Example: 1986-10-22 maps to Libra/air and Fire Tiger. 1986-02-08 is in the Ox year; 1986-02-09 starts the Tiger year. 2024-02-09 is Rabbit; 2024-02-10 starts Dragon. Invalid dates and dates in the future must fail input validation. Check leap day. Keep calendar snapshots and algorithms versioned.
 
-## Concrete selection and uniqueness policy
-
-Within each relation-appropriate pool select a semantic theme before choosing its complete authored realization. Keep teaser/body as an authored unit; do not splice unrelated openings and endings. Store a scene hash and motif/opening metadata per reading. Lock algorithmVersion and profile/context snapshots in the first plan for that day. Both paired bodies are pinned in that plan even if only one is requested.
-
-Starting ranking parameters are explicit tuning defaults: novelty 0.60, date-derived thematic affinity 0.15 and stable account/day seed 0.25. Normalize novelty and affinity to [0,1]. Hard exclusions for wrong relation or missing reviewed text happen before ranking. Drop scene cooldown only after motif and opening preferences are relaxed in a documented order; emit an aggregate repeat reason without personal text. Names never determine personality or ranking. Do not learn topic preferences from ad failure or add an explicit like control.
-
-Use a stable server-derived tie-breaker to prevent reroll by client refresh. Concurrent callers insert under a unique day key and use the winning plan. Two separate accounts for the same real-life pair are independent observations; global symmetry is not promised. The same account/contact across linked channels must be consistent.
-
-Global uniqueness is not attainable by assigning everyone a small finite library. The release target is no semantic-scene repeat within 30 requested days for a subject with a complete catalog, multiple realizations across different accounts and relation-specific wording. Report measured collision and repetition rates in batch simulations. This target does not mean a statistically calibrated future-event prediction.
-
-## Languages and pack publication
-
-Use config/locales.json as the proposed 32-locale release roster, with AZ/TR/EN first. Keep scripts, pluralization, name forms and font resources explicit. Each paired theme should contain two perspectives for every eligible relation class, not just one universal paragraph. For publication validate schema, language coverage, review status, two linked perspectives, text length/export fit, novelty metadata and forbidden identifiers. Import drafts into staging first, publish immutable version IDs and atomically switch the active pack pointer. Reverting that pointer affects new days; pinned old readings keep their pack.
-
-Operator editorial review is a real dependency. Codex can generate and validate drafts, coverage reports and layouts but cannot fabricate a native-language review record. Optional offline model usage belongs in the content toolchain, with prompts/version and input provenance stored for reproducibility. Public runtime clients fetch only the entitled localized body.

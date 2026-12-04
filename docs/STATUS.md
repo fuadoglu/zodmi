@@ -6,7 +6,7 @@ Updated 2026-12-04. Handoff revision 2. Production implementation has not starte
 | --- | --- | --- | --- |
 | M0 | pending | pending | Pin toolchain and execute the platform/provider feasibility matrix |
 | M1 | pending | pending | End-to-end personal daily reading with server-owned development entitlement |
-| M2 | pending | pending | Person-specific daily plan, authored packs and deterministic selection |
+| M2 | pending | pending | Person-specific daily plan, compositional planner and on-demand generated prose |
 | M3 | pending | pending | Account linking, three platform surfaces and PNG sharing |
 | M4 | pending | pending | Real verified reward adapters and fault recovery |
 | M5 | pending | pending | Opt-in delivery and adaptive scheduling |
