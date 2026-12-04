@@ -1,20 +1,27 @@
 # Implementation plan
 
-All milestones below are pending. The reference is a UX demonstration, not completion evidence. Use the [acceptance matrix](ACCEPTANCE.md) as the release checklist.
+All implementation stages are pending. See [STATUS.md](STATUS.md), [agent method](AGENT-METHOD.md), [decisions](DECISIONS.md) and the [acceptance matrix](ACCEPTANCE.md). The complete product scope covers native iOS/Android, web and Telegram, with at least 30 reviewed locales. A local pilot is an intermediate checkpoint.
 
 | Stage | Deliverable | Completion evidence |
 | --- | --- | --- |
-| M1 · Local vertical slice | Pin toolchain; workspace; local Worker/D1 migrations; guest session; AZ/TR/EN home, profile and one complete personal reading; explicit dev reward; persisted unlock after reload | Clean install + dev command; browser E2E through normal form and controls; response tests and two-account isolation; dev grant absent in production configuration |
-| M2 · People, editor and content | Immutable contacts; person-first UI; paired daily plans and relationship variants; immutable content packs, review/import pipeline, versioned calendar | Both opening orders, independent unlocks, edit/delete, golden calendar cases, local-day rollover, repeat simulations and language switching |
-| M3 · Delivery surfaces and image export | Capacitor iOS/Android shells, web, Telegram Mini App and signed bot entry; account linking; PNGs and file-share adapters | Real iOS/Android, web and Telegram staging results, accessibility and RTL checks; two-device entitlement restore |
-| M4 · Rewarded ads | Staging native provider, applicable web/Mini App provider, receipt validation, replay protection, backoff, recovery, kill switch | Provider test evidence and idempotency/replay cases; no production mock paths; documented inventory limitations |
-| M5 · Notifications | Opt-in, scheduling, adaptive/fixed modes, quiet hours, birthday and multi-channel deduplication | Unit tests with clock, timezone and DST; actual push to test device(s); failure and delayed delivery logs without personal data |
-| M6 · Launch readiness | At least 30 reviewed languages, analytics, performance/cost measurement, privacy/deletion, production config, migration/rollback rehearsals and store artifacts | CI green, reviewed coverage report, signed staging builds, actual share and push evidence, owner-confirmed external setup |
+| M0 · Feasibility first | Pin compatible toolchain; native shell; first PNG, ad-bridge and push experiments; provider and device capability matrix | Versions and commands, actual build results, SDK custom_data and verification support, file-share results where devices exist; each unresolved external dependency identified |
+| M1 · Local vertical slice | Workspace, local Worker/D1 migration, guest session, AZ/TR/EN profile, teaser, personal reading, explicit development reward, reload restoration | Clean install and start commands; Playwright through forms; ownership tests; schema and response boundaries; development grant absent in production |
+| M2 · Content and people | Immutable contacts, person-first UI, paired daily plan, relationship-aware authored variants, pack importer, pinned calendar and deterministic selection | Either paired kind opened first; independent rights; rename/delete; golden calendar cases; concurrency, locale switch and 30-day simulations |
+| M3 · Platform delivery | Web, Capacitor shells, Telegram webhook/Mini App, explicit device linking and PNG share adapters | Session restoration, account-switch cache isolation, preview/files on actual native devices, Telegram entry validation and staging parity report |
+| M4 · Reward integration | Verified native callbacks and approved channel-specific reward adapter(s); pending/late/offline recovery; kill switches | Replay and bad-signature tests, provider test-inventory evidence, no duplicated rewards and documented country/environment availability |
+| M5 · Reminders | Fixed/adaptive preferences, due-time scheduler, quiet hours, birthday replacement and one-channel dispatch | Injected clock/DST tests; actual delivery logs; opt-out and expired-token cleanup; behavior remains honest where delivery/tap evidence is unavailable |
+| M6 · Release verification | At least 30 activated and reviewed locales, performance/cost benchmark, privacy/deletion, backup/rollback and store artifacts | CI and device evidence, complete coverage manifest, signed builds, operator-configured infrastructure, release checklist |
 
-## First Codex PR
+## Execution sequence
 
-Implement M1 only as a coherent end-to-end slice unless the owner asks for a broader scope. Include reproducible local boot and reset instructions, typed request/response objects, migrations, a small licensed authored pack and a minimal real browser smoke test. Reuse the approved design. Keep development access local/test-only. A placeholder root page, generated directories or isolated algorithm tests do not complete this milestone.
+Start with M0 experiments early enough to change a fragile platform choice before extensive native UI work. Missing external resources block the associated verification, not independent M1 development. Complete the end-to-end M1 checkpoint before distributing work over numerous screens. M2 builds on the working data path. M3 and M4 use M0's validated adapters. M5 uses finalized sessions and content plans. M6 proves the advertised cross-platform and language scope.
 
-## External dependencies
+Under a full-project assignment continue stage by stage within available tools and authority. Each stage has reviewable commits/PRs, reproducible local setup and recorded evidence. Do not stop at M1 merely because it was the first task. Under a milestone-specific assignment, finish that milestone and report the exact next dependency.
 
-Start locally with zero vendor credentials. Provider selection and verified reward capability for web/Telegram, publisher accounts and consent configuration, signing identities, push keys, verified domain, final locale roster and native editorial capacity are needed by their respective stages. Keep decisions and test evidence in the corresponding PR. Feature work independent of a missing provider continues.
+## First functional checkpoint
+
+M1 includes typed runtime contracts, one committed lockfile, migrations and reset instructions, a small reviewed pilot pack and a real browser smoke test. Store the selection before returning the teaser. The same account sees the same unlocked reading after reload. Validate a second account cannot fetch it. A directory scaffold or isolated algorithm test does not demonstrate this path.
+
+## Operator dependencies by stage
+
+M0 needs available platform build tooling and test/provider access for external experiments. M3 native builds need Apple/Android signing and device paths when distribution is requested. M4 needs publisher placements and consent configuration for the selected inventory. M5 needs push destinations and provider credentials. M6 needs the language review record and live operational resources. Record exactly what is missing and carry on with independent work.

@@ -1,0 +1,18 @@
+{
+  "status": "proposed-release-roster",
+  "pilot": ["az", "tr", "en"],
+  "locales": [
+    {"tag":"az","direction":"ltr"},{"tag":"tr","direction":"ltr"},{"tag":"en","direction":"ltr"},
+    {"tag":"ru","direction":"ltr"},{"tag":"es","direction":"ltr"},{"tag":"pt-BR","direction":"ltr"},
+    {"tag":"fr","direction":"ltr"},{"tag":"de","direction":"ltr"},{"tag":"it","direction":"ltr"},
+    {"tag":"nl","direction":"ltr"},{"tag":"pl","direction":"ltr"},{"tag":"uk","direction":"ltr"},
+    {"tag":"ro","direction":"ltr"},{"tag":"cs","direction":"ltr"},{"tag":"hu","direction":"ltr"},
+    {"tag":"el","direction":"ltr"},{"tag":"ar","direction":"rtl"},{"tag":"fa","direction":"rtl"},
+    {"tag":"he","direction":"rtl"},{"tag":"hi","direction":"ltr"},{"tag":"bn","direction":"ltr"},
+    {"tag":"id","direction":"ltr"},{"tag":"ms","direction":"ltr"},{"tag":"vi","direction":"ltr"},
+    {"tag":"th","direction":"ltr"},{"tag":"ja","direction":"ltr"},{"tag":"ko","direction":"ltr"},
+    {"tag":"zh-Hans","direction":"ltr"},{"tag":"sv","direction":"ltr"},{"tag":"da","direction":"ltr"},
+    {"tag":"fi","direction":"ltr"},{"tag":"nb","direction":"ltr"}
+  ],
+  "activation": "Only enable a locale after full interface and all reading-kind coverage, font/export checks and recorded editorial review. This roster alone does not activate any language."
+}

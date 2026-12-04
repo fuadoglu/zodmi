@@ -31,9 +31,22 @@ require(all(locked[k] == opened[k] for k in required - {"unlocked"}), "Unlock ch
 require(cases["pairLocked"]["id"] != cases["compatibilityLocked"]["id"], "Pair rights must be distinct")
 matrix = (ROOT / "docs/ACCEPTANCE.md").read_text()
 ids = re.findall(r"^\| (R\d+) \|", matrix, re.MULTILINE)
-require(ids == [f"R{i:02}" for i in range(1, 17)], "Expected R01 to R16 in order")
+require(ids == [f"R{i:02}" for i in range(1, 23)], "Expected R01 to R22 in order")
 schema = json.loads((ROOT / "contracts/reading-response.schema.json").read_text())
 require(set(schema["required"]) == required, "Schema and fixtures disagree")
 require(schema["then"]["required"] == ["body"], "Unlocked contract must require body")
 require(schema["else"]["not"]["required"] == ["body"], "Locked contract must exclude body")
-print("Handoff links, schema boundaries, fixtures and R01–R16 passed.")
+roster = json.loads((ROOT / "config/locales.json").read_text())
+tags = [entry["tag"] for entry in roster["locales"]]
+require(len(tags) == 32 and len(set(tags)) == 32, "Expected 32 unique proposed locales")
+require(set(roster["pilot"]) <= set(tags), "Pilot languages must belong to release roster")
+for entry in roster["locales"]:
+    expected_direction = "rtl" if entry["tag"] in {"ar", "fa", "he"} else "ltr"
+    require(entry["direction"] == expected_direction, "Invalid locale direction")
+require(roster["status"] == "proposed-release-roster", "Do not confuse proposal with active coverage")
+for stage in range(7):
+    for path in ("docs/STATUS.md", "docs/DELIVERY.md"):
+        require(f"| M{stage}" in (ROOT / path).read_text(), f"Missing M{stage} in {path}")
+for path in ("docs/DECISIONS.md", "docs/AGENT-METHOD.md", "docs/STATUS.md"):
+    require((ROOT / path).is_file(), f"Missing {path}")
+print("Handoff links, field boundaries, fixtures, R01–R22, M0–M6 and 32 proposed locales passed.")

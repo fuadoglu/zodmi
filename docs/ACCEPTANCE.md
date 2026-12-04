@@ -20,3 +20,10 @@ IDs are stable; link tests or device evidence to them. The examples in fixtures/
 | R14 | Purge account, revoke push, restore backup and roll back a content release | Private data lifecycle verified; unaffected accounts and prior entitled versions remain usable |
 | R15 | Offline reopen, screen reader, keyboard, reduced motion, large fonts, device export | Recover gracefully; labels usable; real device evidence before launch |
 | R16 | Scale from three pilot locales to release roster | At least 30 complete reviewed locales; explicit fallback and stable plan when translation unavailable |
+
+| R17 | M0 native bridge spike using exact pinned SDK/plugin majors | Build logs, custom_data support and actual device/share status recorded before the adapter is relied on |
+| R18 | Edit DOB or relationship after a teaser and reopen either paired kind | Original day plan remains pinned; next unpinned day uses revised context |
+| R19 | Switch from a guest with content to another account or replay a pairing completion | Explicit identity switch, isolated cache, one-time exchange and no silent data merge |
+| R20 | Render pending/no-fill/error states, cancel share, restart offline | No duplicate charge or optimistic grant; reusable navigation; supported PNG fallback |
+| R21 | Publish and roll back a new content pack while old readings exist | New pointer affects new plans; old entitled text remains reproducible in its pinned locale variant |
+| R22 | One due reminder before any app request, then app opens | Sender and client consume the same persisted daily scene and obey the one-dispatch key |

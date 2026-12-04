@@ -24,3 +24,21 @@ The two pair readings are daily possibilities. Avoid numerical success odds and 
 ## Visual acceptance
 
 Use the reference for tone, spacing, person-first navigation, eclipse artwork and light reading panels. Respect safe areas, keyboard focus, dynamic text, contrast, RTL and reduced motion. Cover a 320px viewport, long names, missing stored glyphs and longer translations. At release, verify the primary flow and image export on an iPhone and an Android device.
+
+## Error and recovery states
+
+| Trigger | UI state | Follow-through |
+| --- | --- | --- |
+| Network failure before teaser | Inline retry with prior navigation available | Do not consume a right or invent a new daily outcome |
+| No inventory or unsupported environment | Brief localized unavailability and return/retry | Keep previously opened cards usable; no paid alternative |
+| Ad closes while server verification is pending | One pending view and bounded check | Restore after reload; avoid offering another ad for the same attempt |
+| Share sheet cancelled | Return to the same unlocked reading | No success claim and no new ad |
+| Device has no file-sharing API | PNG preview and save image | No text-copy substitute |
+| Locale unavailable for pinned plan | Offer an available language | Keep the same plan and entitlement |
+| Contact renamed or relation corrected after today's teaser | Show current identity UI with pinned text | New content context applies on the next unpinned day |
+
+## Meaning and differentiation
+
+A parent's card must be appropriate for a parent. Adult romantic framing cannot flow to parent, child or colleague. Keep a neutral context for a missing/custom relation. Do not infer adulthood or relationship from a name or a gender field. Compatibility today interprets the interaction described by Between you today from both sides. It must add a distinct perspective worth its own optional ad. The main screen never forces people setup before reading the personal card.
+
+These are scope decisions. Final visual polish still requires screenshots, exported PNG inspection and device review. Use the design tokens in the written reference as a starting point; examine spacing and hierarchy at actual mobile sizes before declaring a UI milestone complete.

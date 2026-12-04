@@ -1,13 +1,19 @@
 # Working in Zodmi
 
-Read README.md, docs/PRODUCT.md, docs/DELIVERY.md and the specifications linked for your slice. The user's current instructions take precedence. Treat the production contracts as authoritative where the old UX reference differs. Keep decisions about wording, unlock scope and private sharing intact.
+Read README.md, docs/PRODUCT.md, docs/DECISIONS.md, docs/DELIVERY.md and docs/STATUS.md. Follow docs/AGENT-METHOD.md for the work cycle and completion evidence. The user's current instructions take precedence. Use feature branches and reviewable changes.
 
-## Implementation workflow
+## Fixed product decisions
 
-- Begin with the earliest incomplete dependency of the requested milestone. Deliver working vertical slices through normal entry points. Use a feature branch and keep each change reviewable.
-- Keep shared rules pure TypeScript. Keep storage, native bridges, ad SDKs, Telegram validation and delivery services behind narrow adapters. Add packages only when a real caller requires them.
-- Persist the selection before returning a teaser. Return full text only with the correct entitlement. Treat every incoming object ID as account scoped. Keep personal data out of logs, share exports and CDN caches.
-- Exercise a slice locally without credentials using explicit development adapters. Release builds must fail closed for simulated auth, ad rewards or notification delivery. Never invent vendor callbacks. Do not ship reference assets containing locked production text.
-- Keep UI copy in locale resources. Preserve Lucide attribution and font licenses. The public reference is a written design brief. Implement authorization server-side.
-- Run the relevant acceptance cases, report actual commands, failures and unverified platform behavior in the PR. Update the delivery checklist only after evidence exists. Do not mark a simulated ad, push or share as a real-device integration.
-- Keep credentials in environment-specific secret stores; commit placeholders only. Store signing, public release, live ad placements and external delivery require operator configuration. Lack of those credentials need not block local work.
+Only voluntary rewarded ads monetize readings. A rewarded unlock is scoped to one account, person, kind and local day. Preserve rights when the user changes language or renames a saved person. Both pair kinds share a semantic daily plan and have distinct bodies and entitlements. Use relationship-aware copy. No advice block, like flow or text-copy sharing. Export PNG at 1080 × 1920 with zodiac symbols and without names, DOB or relationship labels. Use the share label for pairs.
+
+## Engineering defaults
+
+Use the stack and narrow platform adapters in DECISIONS.md. Keep domain rules pure and inject clock/seed. Validate requests at runtime; use owner-scoped prepared SQL, database constraints and atomic D1 batches. Pin a plan before returning a teaser. Locked responses and public bundles must exclude private bodies. Clear private client caches on account change. Keep development reward and login adapters out of release configurations.
+
+## Work method
+
+Resolve the earliest incomplete dependency, implement through real user entry points, exercise success/failure/retry/concurrency and inspect actual visuals. Run the relevant acceptance IDs, retain evidence and update STATUS.md. A full-project task proceeds through available stages; a missing vendor credential is an explicit dependency for that integration. Prefer existing logic, small components and direct code. Use official docs for SDK choices and record compatibility evidence before relying on them.
+
+## Handoff and authority
+
+Keep secrets out of commits and logs. Public examples are synthetic. New artifacts must have known licensing. The public design reference is written guidance; the earlier embedded prototype assets were not published. Record migrations, rollback and unverified behavior in the PR. Do not treat mocks, draft translations or untested native integrations as production proof. Public deployment, paid resources and destructive operations follow the user's existing authority and permissions.

@@ -17,3 +17,9 @@ Visual direction: plum night backgrounds, copper eclipse, warm ivory reading she
 Share personal readings with one zodiac sign and paired readings with both signs in an orbit. Use the plain share label for paired readings. No copy-text fallback. Share sheet with file support or downloadable 1080 × 1920 PNG. Keep both names, dates of birth and relationship labels private. Test actual file dimensions and native handoff, not just the preview mockup.
 
 Recreate the design from these rules using properly licensed inputs. Publication of old prototype source or embedded artwork is outside this public handoff.
+
+## Starting design tokens and review states
+
+Use night #18151E, raised plum #24202A, ivory #F1E8DB, dark reading ink #332D35 and restrained gold #EAC99A as initial tokens. Confirm actual contrast for each role. Prefer 44px or larger touch areas, mobile body text around 17–20px with 1.6 line height, serif reading titles and compact sans-serif controls. The eclipse is decorative; keep its accessibility tree silent. Zodiac marks include meaningful localized labels where they convey a sign.
+
+Capture home, person selection, locked/opened reading, ad pending/unavailable, share preview and profile at 320/390/430px and a desktop width. Include expanded text, RTL, long names and large system fonts. Record screenshots from the actual runtime, inspect them, and record any remaining issue. A hand-drawn composition or DOM mock is supplemental evidence. The current art direction has been discussed with the owner, but a final device UI review remains pending.
