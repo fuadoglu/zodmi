@@ -2,7 +2,7 @@
 
 A multilingual daily horoscope app for individuals and pairs. A free line opens a story. One voluntary rewarded ad opens the corresponding reading for the day. Each unlocked card can be shared as a portrait image.
 
-**Repository status** · Production implementation is pending. This repository contains the product specification, engineering handoff, acceptance scenarios and an offline UX reference. The historical **Səma** name appears inside that reference. **Zodmi** is the working production name.
+**Repository status** · Production implementation is pending. This repository contains the product specification, engineering handoff, acceptance scenarios and a written UX reference. The earlier offline prototype used the working name **Səma**. **Zodmi** is the working production name.
 
 ## Start here
 
@@ -11,22 +11,15 @@ A multilingual daily horoscope app for individuals and pairs. A free line opens 
 3. Follow the [system and API contract](docs/SYSTEM.md), [content and locale rules](docs/CONTENT.md) and [notification and operations plan](docs/OPERATIONS.md).
 4. Check the [acceptance matrix](docs/ACCEPTANCE.md) and [response examples](fixtures/readings.json) before changing an interface.
 
-## Run the reference
+## Verify the handoff
 
-With Node.js 22 or later and Python 3, run from the repository root:
-
-```sh
-node reference/build.mjs
-python3 -m http.server 8080 --bind 127.0.0.1 --directory reference
-```
-
-Open http://127.0.0.1:8080/. The reference uses browser-local data, simulated rewards and three languages. No provider credentials are needed. See [reference notes](reference/README.md).
+Run from the repository root with Python 3:
 
 ```sh
 python3 tools/check_handoff.py
 ```
 
-This verifies handoff links, sample response boundaries, acceptance IDs and reference build inputs. Application CI and device tests belong to the implementation milestones.
+The checker verifies document links, locked/unlocked response boundaries, examples and acceptance IDs. The public repository contains [screen and interaction guidance](reference/README.md). The offline prototype and its embedded artwork are separate owner-held artifacts. M1 can start from this specification without those files. Application CI and device tests belong to the implementation milestones.
 
 ## Codex üçün başlanğıc
 

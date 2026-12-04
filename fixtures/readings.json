@@ -1,0 +1,6 @@
+{
+  "locked": {"id":"reading-a","kind":"personal","localDay":"2026-12-04","locale":"az","teaser":"Köhnə bir mahnı bu gün yadına düşə bilər.","unlocked":false},
+  "unlocked": {"id":"reading-a","kind":"personal","localDay":"2026-12-04","locale":"az","teaser":"Köhnə bir mahnı bu gün yadına düşə bilər.","unlocked":true,"body":"İlk notlar tanış gələndə mahnıdan əvvəl bir axşamı xatırlaya bilərsən."},
+  "pairLocked": {"id":"reading-b","kind":"pair","localDay":"2026-12-04","locale":"az","teaser":"Köhnə bir zarafat bu gün ikinizi də güldürə bilər.","unlocked":false},
+  "compatibilityLocked": {"id":"reading-c","kind":"compatibility","localDay":"2026-12-04","locale":"az","teaser":"Eyni xatirənin ayrı tərəflərinə gülə bilərsiniz.","unlocked":false}
+}

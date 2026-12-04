@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.wrangler/
+.dev.vars
+.dev.vars.*
+.env
+.env.*
+!.env.example
+reference/index.html
+.DS_Store
+*.p12
+*.mobileprovision
+*.keystore
+*.jks
+coverage/
+__pycache__/

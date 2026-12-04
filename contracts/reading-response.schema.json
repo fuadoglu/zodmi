@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Zodmi v1 reading response",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "kind", "localDay", "locale", "teaser", "unlocked"],
+  "properties": {
+    "id": {"type":"string","minLength":1},
+    "kind": {"enum":["personal","pair","compatibility"]},
+    "localDay": {"type":"string","format":"date"},
+    "locale": {"type":"string","minLength":2},
+    "teaser": {"type":"string","minLength":1},
+    "unlocked": {"type":"boolean"},
+    "body": {"type":"string","minLength":1}
+  },
+  "if": {"properties":{"unlocked":{"const":true}}},
+  "then": {"required":["body"]},
+  "else": {"not":{"required":["body"]}}
+}
