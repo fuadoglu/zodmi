@@ -53,4 +53,4 @@ Push targets are APNs for iOS, FCM for Android, standards-based Web Push for sup
 
 ## Reading generation
 
-Use the compositional planner and on-demand writer specified in [CONTENT.md](CONTENT.md). Serve teasers locally from pinned meaning and locale grammar. Prepare and validate the private body on unlock intent before starting an ad. Vendor selection depends on pilot quality, latency and measured unit cost.
+Use the procedural planner and per-language grammars in [CONTENT.md](CONTENT.md). All reading content uses human-edited inputs and deterministic rules. Render and validate privately before offering an ad.

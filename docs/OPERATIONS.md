@@ -10,7 +10,7 @@ For an already read personal card, suppress its generic reminder. Birthday greet
 
 ## Performance and cost
 
-Pre-render public assets and request readings on demand. No midnight fan-out over all accounts and meter AI writing on explicit preparation or requested localization; reuse accepted renders. Query by indexed account, day and due time; bound result sets and payloads. Benchmark cold/warm teaser latency, database rows read and written, p95 client timing, image export memory, retries and daily provider calls. Record traffic assumptions and date-stamped provider rates before giving cost projections. Exact spend is unknown at handoff.
+Pre-render public assets and request readings on demand. Compute private readings on demand with versioned locale grammars and cache accepted renders. Query by indexed account, day and due time; bound result sets and payloads. Benchmark cold/warm teaser latency, database rows read and written, p95 client timing, image export memory, retries and daily provider calls. Record traffic assumptions and date-stamped provider rates before giving cost projections. Exact spend is unknown at handoff.
 
 ## Delivery and privacy
 
@@ -26,7 +26,7 @@ Use a short-lived per-account/day dispatch lease and recheck consent plus alread
 
 Choose Feb 28 as the default greeting day for Feb 29 births in non-leap years, using the account's local timezone; document it in preferences and test it. Preserve the one-contact-per-day rule. These are application conventions subject to owner revision.
 
-Benchmark cost as requests and rows per active day, cost per 1,000 verified unlocks, generation tokens, rejected and abandoned renders, and locale review workload and push attempts per successfully delivered reminder. State rates, traffic and retry assumptions separately. A p95 warm private-read API duration of 500 ms and initial compressed application JS of 200 KiB are starting engineering budgets; exclude optional ad SDKs and per-script fonts from the JS budget and report them separately. Measure client-facing network latency as a distinct value. A failed budget is a profiling task, not permission to omit required behavior.
+Benchmark cost as requests and rows per active day, cost per 1,000 verified unlocks, grammar CPU time, fallback rate, locale review workload and push attempts per successfully delivered reminder. State rates, traffic and retry assumptions separately. A p95 warm private-read API duration of 500 ms and initial compressed application JS of 200 KiB are starting engineering budgets; exclude optional ad SDKs and per-script fonts from the JS budget and report them separately. Measure client-facing network latency as a distinct value. A failed budget is a profiling task, not permission to omit required behavior.
 
 Track consented activation, reading opens, pending-to-unlocked time, export completion and cohort returns using pseudonymous identifiers. Define exports as local file creation or share-sheet invocation according to observable events. Attribute ad revenue only from provider reporting. Keep ads optional and make cadence reduction inspectable in settings. Use fixed/adaptive scheduling comparisons before claiming the algorithm improves return visits.
 

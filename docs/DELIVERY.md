@@ -6,7 +6,7 @@ All implementation stages are pending. See [STATUS.md](STATUS.md), [agent method
 | --- | --- | --- |
 | M0 · Feasibility first | Pin compatible toolchain; native shell; first PNG, ad-bridge and push experiments; provider and device capability matrix | Versions and commands, actual build results, SDK custom_data and verification support, file-share results where devices exist; each unresolved external dependency identified |
 | M1 · Local vertical slice | Workspace, local Worker/D1 migration, guest session, AZ/TR/EN profile, teaser, personal reading, explicit development reward, reload restoration | Clean install and start commands; Playwright through forms; ownership tests; schema and response boundaries; development grant absent in production |
-| M2 · Content and people | Immutable contacts, person-first UI, paired daily plan, compositional planner, constrained AI writer, locale validators, durable render jobs and pinned calendar | Either paired kind opened first; independent rights; rename/delete; golden calendar cases; concurrency, locale switch and 30-day simulations |
+| M2 · Content and people | Immutable contacts, person-first UI, paired daily plan, compositional planner, typed frames, locale grammar compiler, coverage checks, deterministic realization and pinned calendar | Either paired kind opened first; independent rights; rename/delete; golden calendar cases; concurrency, locale switch and 30-day simulations |
 | M3 · Platform delivery | Web, Capacitor shells, Telegram webhook/Mini App, explicit device linking and PNG share adapters | Session restoration, account-switch cache isolation, preview/files on actual native devices, Telegram entry validation and staging parity report |
 | M4 · Reward integration | Verified native callbacks and approved channel-specific reward adapter(s); pending/late/offline recovery; kill switches | Replay and bad-signature tests, provider test-inventory evidence, no duplicated rewards and documented country/environment availability |
 | M5 · Reminders | Fixed/adaptive preferences, due-time scheduler, quiet hours, birthday replacement and one-channel dispatch | Injected clock/DST tests; actual delivery logs; opt-out and expired-token cleanup; behavior remains honest where delivery/tap evidence is unavailable |
@@ -20,7 +20,7 @@ Under a full-project assignment continue stage by stage within available tools a
 
 ## First functional checkpoint
 
-M1 includes typed runtime contracts, one committed lockfile, migrations and reset instructions, a small pilot rule set and test-only deterministic writer and a real browser smoke test. Store the selection before returning the teaser. The same account sees the same unlocked reading after reload. Validate a second account cannot fetch it. A directory scaffold or isolated algorithm test does not demonstrate this path.
+M1 includes typed runtime contracts, one committed lockfile, migrations and reset instructions, a small production-path pilot rule set and locale grammars and a real browser smoke test. Store the selection before returning the teaser. The same account sees the same unlocked reading after reload. Validate a second account cannot fetch it. A directory scaffold or isolated algorithm test does not demonstrate this path.
 
 ## Operator dependencies by stage
 

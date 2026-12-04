@@ -2,7 +2,7 @@
 
 ## Architecture baseline
 
-Follow [DECISIONS.md](DECISIONS.md) for selected libraries, native feasibility gates and session rules. The baseline is a TypeScript monorepo, React/Vite client shared with Telegram Mini App, Capacitor shells for iOS and Android, Hono/Workers API and D1 relational storage. Use static delivery for public assets. Build the first implementation against local bindings. Pin actual supported package versions and commit one lockfile at M1. No server-side inference per view.
+Follow [DECISIONS.md](DECISIONS.md) for selected libraries, native feasibility gates and session rules. The baseline is a TypeScript monorepo, React/Vite client shared with Telegram Mini App, Capacitor shells for iOS and Android, Hono/Workers API and D1 relational storage. Use static delivery for public assets. Build the first implementation against local bindings. Pin actual supported package versions and commit one lockfile at M1. Generate readings with deterministic rules and locale grammars.
 
 Suggested boundaries: apps/web, apps/api, apps/mobile, packages/domain, packages/contracts, packages/content-tools. Telegram webhook can live in the API; avoid an extra runtime until needed.
 
@@ -14,7 +14,7 @@ Use an opaque account ID from verified session state. Account switching and pair
 | --- | --- | --- |
 | Account / external identity / session | Unique provider + subject; hashed session token | Profile, locale, IANA timezone, consent |
 | Contact | Account + immutable contact ID | Nickname, birth date, optional relation |
-| Generator configuration / render job | Versioned rules and prompt; unique plan + kind + locale | Leased jobs; persist validated body privately before ad |
+| Grammar pack / localized reading | Versioned rules and lexicon; unique plan + kind + locale | Cache validated private render before ad |
 | Daily plan | Unique account + scope + subject + local day | One semantic selection, shared across pair kinds |
 | Reading | Unique plan + kind | References immutable generated renders; owner from plan |
 | Ad attempt / reward receipt | Opaque attempt nonce; unique provider + transaction | Grant one scope once |
